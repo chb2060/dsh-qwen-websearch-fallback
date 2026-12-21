@@ -39,6 +39,27 @@ This package is a standalone replacement for upstream `dsh-qwen-websearch`.
 Uninstall upstream first if it is installed, because both register the provider
 id `qwen-token-plan`.
 
+### DSH Go (Android)
+
+The package is a normal DSH Host plugin and can be loaded by DSH Go's on-device
+engine (DSH 0.3.0-rc.2, Node 24) or used through a remote session connected to
+a desktop DSH host. It has no native mobile controls or custom `toolCard`
+views; `web_search` is shown as a normal tool result. The `engines.dsh` range
+is `>=0.3.0-rc.2 <0.4.0-0`.
+
+For local mode, install it into the phone engine's `web` profile and restart
+the engine if it does not hot-reload:
+
+```bash
+dsh plugin --profile web add dsh-qwen-websearch-fallback
+```
+
+For remote mode, installing on the phone is unnecessary: the plugin runs on
+the connected desktop host. In either mode, save the Token Plan key under
+`QWEN_TOKEN_PLAN_CN_API_KEY` in that engine's credential store. The official
+DeepSeek fallback requires DSH's official search provider to be configured and
+funded on the same engine.
+
 ## Configure
 
 1. Store a Qwen Token Plan API key (`sk-sp-...`).
